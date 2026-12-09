@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Sena ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ed, #fff0f5, #ffd6e7);
+}
+
+.flower {
+    position: absolute;
+    top: -50px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    position: relative;
+    width: 85%;
+    max-width: 370px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.85);
+    border-radius: 30px;
+    box-shadow: 0 10px 35px rgba(255,105,160,0.2);
+    border: 2px solid white;
+    z-index: 2;
+}
+
+.flower-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    color: #ed78a7;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #bd7895;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #ff91bb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    color: #b9688b;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #e99ab7;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="flower-icon">🌷</div>
+
+    <h1>Hi, Sena! ♡</h1>
+
+    <p class="subtitle">
+         hayiii aku mau mengucapkan...
+    </p>
+
+    <button onclick="openMessage()">
+        Open my little message 💌
+    </button>
+
+<div id="message">
+    <h2>Hellooo, Sena! 🌷</h2>
+    <br>
+    Just a little reminder for you!
+    <br><br>
+    Don't forget to eat your lunch, okayyy? 
+    Jangan sampai terlalu sibuk sampai lupa makan! 
+    🥹
+    <br><br>
+    Make sure you eat something delicious,
+    drink enough water, and take a little break.
+    <br><br>
+    You deserve a good meal today!
+    <br><br>
+    Anyway, have a wonderful day, Sena!
+    <br>
+    <b>Stay healthy and keep shining! 🌸</b>
+</div>
+
+    <div class="footer">
+        dari tava cantik
+    </div>
+
+</div>
+
+<script>
+function openMessage() {
+    document.getElementById("message").style.display = "block";
+    document.querySelector("button").style.display = "none";
+}
+
+const flowers = ["🌸", "🌷", "🌺", "💗", "🌼"];
+
+function createFlower() {
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+    flower.innerHTML = flowers[
+        Math.floor(Math.random() * flowers.length)
+    ];
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (4 + Math.random() * 5) + "s";
+    flower.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 9000);
+}
+
+setInterval(createFlower, 350);
+</script>
+
+</body>
+</html>
